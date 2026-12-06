@@ -1,18 +1,23 @@
 name: Deploy to Firebase Hosting
+
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p public && cp index.html public/ && echo '{"hosting":{"site":"chowghory-goashpur","public":"public"}}' > firebase.json
+      - run: |
+          mkdir -p public
+          cp index.html public/
+          echo '{"hosting":{"site":"chowghory-goaspur","public":"public"}}' > firebase.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           projectId: cggps-56263
-          target: chowghory-goashpur
-          
+          target: chowghory-goaspur
