@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p public
-          cp index.html public/
+          cp index5.html public/index.html
           echo '{"hosting":{"site":"chowghory-goaspur","public":"public"}}' > firebase.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
